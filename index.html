@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Telemed Dashboard - โรงพยาบาลเวียงป่าเป้า</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 20%; color: #555; }
+        .loader { border: 5px solid #f3f3f3; border-top: 5px solid #6366f1; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="loader"></div>
+    <h2>กำลังดึงข้อมูลล่าสุดจากโรงพยาบาล...</h2>
+
+    <script>
+        // 🔴 นำ URL ของ Google Apps Script ที่เพิ่งได้จากข้อ 5 มาวางในเครื่องหมายคำพูดด้านล่างนี้
+        const googleAPI = "https://script.google.com/macros/s/AKfycbwVZNP9hZmWgtPX2-oQCK6eQtqEP3xA26U65NdK3MDG9OMELDSN9FMdxZlakrYSY5RC/exec";
+
+        fetch(googleAPI)
+            .then(response => response.text())
+            .then(html => {
+                // เขียนทับหน้าเว็บด้วยข้อมูลจากเซิร์ฟเวอร์แบบไม่มีแถบกวนใจ
+                document.open();
+                document.write(html);
+                document.close();
+            })
+            .catch(error => {
+                document.body.innerHTML = "<h2 style='color:red;'>เกิดข้อผิดพลาดในการเชื่อมต่อข้อมูล</h2>";
+                console.error(error);
+            });
+    </script>
+</body>
+</html>
